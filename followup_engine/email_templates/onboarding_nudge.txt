@@ -1,0 +1,12 @@
+Subject: Please finish your {{ business_name }} onboarding
+---
+Hi {{ first_name }},
+
+Your onboarding is still {{ status_text }}, and we can only book class slots after it is complete.
+
+Sign in here to finish it: {{ webapp_url }}
+
+If you cannot log in, reply to this mail and {{ support_email }} will set up an account for you.
+
+Thanks,
+{{ business_name }} Team

@@ -1,0 +1,10 @@
+Subject: Your {{ business_name }} start date needs a learner's licence
+---
+Hi {{ first_name }},
+
+Your classes are due to start on {{ first_class_date }}, but we do not have a learner's licence with an LMV endorsement on your file, so that start date cannot go ahead as booked. We will move it by about ten days and confirm the new date separately.
+
+Reply with a photo of the licence, or write to {{ support_email }} if it is already with us.
+
+Thanks,
+{{ business_name }} Team

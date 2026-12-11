@@ -1,0 +1,12 @@
+Subject: How did your first {{ business_name }} class go?
+---
+Hi {{ first_name }},
+
+Your first class was on {{ first_class_date }}. The remaining half of the course fee is due now, and we can book your next slots as soon as it is in.
+
+Pay here: {{ webapp_url }}
+
+Reply to this mail or write to {{ support_email }} if you would rather pay another way or move your next class.
+
+Thanks,
+{{ business_name }} Team

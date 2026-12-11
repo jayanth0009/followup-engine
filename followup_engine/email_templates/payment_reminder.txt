@@ -1,0 +1,12 @@
+Subject: {{ amount_due }} is still pending on your {{ business_name }} booking
+---
+Hi {{ first_name }},
+
+Your slot is held, but {{ amount_due }} of the {{ course_fee }} course fee is still open. Classes start only once that payment is in.
+
+Pay here: {{ webapp_url }}
+
+If the link does not open, reply to this mail and {{ support_email }} will sort it out.
+
+Thanks,
+{{ business_name }} Team

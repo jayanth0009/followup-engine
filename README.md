@@ -2,7 +2,7 @@
 
 Decide who needs a follow-up, render it, send it once, and prove it in an audit log.
 
-46 tests, all passing. Python 3.10+, SQLite, Flask for the read-only dashboard, no external services.
+47 tests, all passing. Python 3.10+, SQLite, Flask for the read-only dashboard, no external services.
 
 ![Queue dashboard](docs/dashboard.png)
 
@@ -174,7 +174,7 @@ $ followup plan --now 2026-12-11
 $ followup run --now 2026-12-11T09:00:00
 15 customers | 8 due, 0 already sent, 0 need a call, 2 in cooldown, 3 nothing due, 2 suppressed
 run at 2026-12-11T09:00:00: sent 8, skipped 0, failed 0, orphaned 0
-outbox: /home/you/followup-engine/outbox
+outbox: /home/you/followup-engine/outbox   # absolute path of --outbox
   sent C-1001 payment_reminder -> asha.rao@example.com
   sent C-1003 onboarding_nudge -> meera.nair@example.com
   ...
@@ -200,7 +200,7 @@ $ followup log --limit 3
 
 ```
 $ pytest
-46 passed in 1.13s
+47 passed in 1.27s
 ```
 
 What they cover, by file:

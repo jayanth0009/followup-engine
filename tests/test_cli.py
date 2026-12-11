@@ -47,6 +47,13 @@ def test_import_rejects_a_broken_csv(tmp_path, capsys):
     assert "rejected 1" in capsys.readouterr().out
 
 
+def test_db_flag_works_before_or_after_the_subcommand(tmp_path):
+    path = str(tmp_path / "either.db")
+    assert main(["--db", path, "init-db"]) == 0
+    assert main(["init-db", "--db", path]) == 0
+    assert Path(path).exists()
+
+
 def test_rules_command_prints_the_table(capsys):
     assert main(["rules"]) == 0
     out = capsys.readouterr().out

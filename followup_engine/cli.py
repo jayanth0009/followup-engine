@@ -126,6 +126,15 @@ def cmd_serve(args) -> int:
     return 0
 
 
+def _add_db_option(parser: argparse.ArgumentParser) -> None:
+    """--db works before or after the subcommand, as the README shows."""
+    parser.add_argument(
+        "--db",
+        default=argparse.SUPPRESS,
+        help=f"SQLite file (default {DEFAULT_DB})",
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="followup", description="Customer follow-up engine")
     parser.add_argument("--db", default=DEFAULT_DB, help=f"SQLite file (default {DEFAULT_DB})")
@@ -160,12 +169,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_serve.add_argument("--port", type=int, default=5000)
     p_serve.add_argument("--today", help="decide as of this date (default: today)")
     p_serve.set_defaults(func=cmd_serve)
+
+    for subparser in sub.choices.values():
+        _add_db_option(subparser)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    args.db = getattr(args, "db", DEFAULT_DB)
     return args.func(args)
 
 

@@ -1,0 +1,17 @@
+id,name,email,status,amount_due,last_contacted,first_class_date,onboarding_complete,licence_verified,notes
+C-1001,Asha Rao,asha.rao@example.com,payment_pending,4500,2026-12-05,,true,true,slot booked on webapp, payment pending
+C-1002,Vikram Shetty,vikram.shetty@example.com,tentative,3000,2026-12-10,,true,true,reminded by phone yesterday
+C-1003,Meera Nair,meera.nair@example.com,onboarding_in_progress,0,2026-11-28,,false,true,
+C-1004,Rohit Kulkarni,rohit.kulkarni@example.com,onboarding_not_started,0,,,false,true,joined last week
+C-1005,Divya Menon,divya.menon@example.com,scheduled,0,2026-12-06,2026-12-16,true,false,licence photo not received
+C-1006,Arjun Pillai,arjun.pillai@example.com,scheduled,3250,2026-11-20,2026-12-02,true,true,first class done, balance open
+C-1007,Sneha Bhat,sneha.bhat@example.com,cancelled,0,2026-11-30,,true,true,cancelled by customer
+C-1008,Karthik Iyer,karthik.iyer@example.com,payment_pending,0,2026-11-26,,true,true,status not updated after payment
+C-1009,Pooja Desai,pooja.desai@example.com,do_not_contact,0,2026-11-01,,true,true,asked not to be contacted
+C-1010,Naveen Gowda,naveen.gowda@example.com,payment_pending,6500,2026-12-09,,true,true,
+C-1011,Lakshmi Prasad,lakshmi.prasad@example.com,scheduled,0,2026-12-08,2027-01-10,true,true,
+C-1012,Farhan Ali,farhan.ali@example.com,onboarding_in_progress,0,2026-12-04,,true,true,onboarding done, status stale
+C-1013,Tanvi Joshi,tanvi.joshi@example.com,tentative,2000,2026-11-15,,true,true,no answer on two calls
+C-1013,Tanvi Joshi,tanvi.joshi@example.com,tentative,2000,2026-11-15,,true,true,no answer on two calls (row repeated in the sheet)
+C-1014,Gaurav Singh,asha.rao@example.com,payment_pending,1500,2026-12-01,,true,true,shares a family email with C-1001
+C-1015,Ishita Roy,ishita.roy@example.com,payment_pending,5000,2026-12-07,2026-12-14,true,false,class in three days and licence missing

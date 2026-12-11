@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Follow-up engine{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Follow-up engine</span>
+      <span class="muted">· {{ business }}</span>
+    </div>
+    <nav>
+      <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Queue</a>
+      <a href="{{ url_for('audit') }}" class="{{ 'active' if request.endpoint == 'audit' }}">Audit log</a>
+    </nav>
+    <div class="stamp">
+      <span class="pill">read-only</span>
+      <span class="muted">decisions as of {{ today }}</span>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    Sample data only. Nothing on this page can send anything.
+  </footer>
+</body>
+</html>

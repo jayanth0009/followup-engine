@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ customer.name }} · Follow-up engine{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('index') }}">Queue</a> / {{ customer.id }}</p>
+<h1>{{ customer.name }}</h1>
+<p class="muted">{{ customer.email }} · {{ customer.status | status_label }} · last contact {{ contact or 'never' }}</p>
+
+<div class="split">
+  <section class="panel">
+    <h2>Decision</h2>
+    {% if item %}
+      <p><span class="tag {{ 'send' if item.decision.outcome == 'action' else 'none' }}">{{ item.decision.outcome }}</span>
+      {% if item.decision.action %}<strong>{{ item.decision.action }}</strong>{% endif %}</p>
+      <p class="reason">{{ item.decision.reason }}</p>
+      {% if item.skip_reason %}<p class="warn">Blocked: {{ item.skip_reason }}</p>{% endif %}
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Message preview</h2>
+    {% if item and item.message %}
+      <p class="subject">{{ item.message.subject }}</p>
+      <pre class="mail">{{ item.message.body }}</pre>
+      <p class="muted small">dedupe key <code>{{ item.message.dedupe_key[:16] }}</code></p>
+    {% else %}
+      <p class="muted">Nothing would be sent right now.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Send history</h2>
+  {% if sends %}
+  <table class="grid compact">
+    <thead><tr><th>Claimed</th><th>Action</th><th>Status</th><th>Attempts</th><th>Sent</th></tr></thead>
+    <tbody>
+    {% for send in sends %}
+      <tr>
+        <td>{{ send.claimed_at }}</td>
+        <td>{{ send.action_code }}</td>
+        <td><span class="tag {{ 'send' if send.status == 'sent' else 'none' }}">{{ send.status }}</span></td>
+        <td class="num">{{ send.attempts }}</td>
+        <td class="muted">{{ send.sent_at or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No sends recorded for this customer.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Audit trail</h2>
+  {% if events %}
+  <table class="grid compact">
+    <thead><tr><th>When</th><th>Event</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for event in events %}
+      <tr><td>{{ event.ts }}</td><td><code>{{ event.kind }}</code></td><td>{{ event.detail }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No events for this customer.</p>
+  {% endif %}
+</section>
+{% endblock %}

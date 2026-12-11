@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Queue · Follow-up engine{% endblock %}
+{% block content %}
+<section class="tiles">
+  <div class="tile accent">
+    <span class="value">{{ counts.action }}</span>
+    <span class="label">due now</span>
+  </div>
+  <div class="tile">
+    <span class="value">{{ blocked }}</span>
+    <span class="label">already sent (blocked)</span>
+  </div>
+  <div class="tile">
+    <span class="value">{{ counts.escalate }}</span>
+    <span class="label">need a call</span>
+  </div>
+  <div class="tile">
+    <span class="value">{{ counts.cooldown }}</span>
+    <span class="label">in cooldown</span>
+  </div>
+  <div class="tile">
+    <span class="value">{{ counts.no_action }}</span>
+    <span class="label">nothing due</span>
+  </div>
+  <div class="tile">
+    <span class="value">{{ counts.suppressed }}</span>
+    <span class="label">suppressed</span>
+  </div>
+  <div class="tile">
+    <span class="value">{{ send_counts.get('orphaned', 0) }}</span>
+    <span class="label">orphaned claims</span>
+  </div>
+</section>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Customer</th>
+      <th>Status</th>
+      <th class="num">Amount due</th>
+      <th>Next action</th>
+      <th>Why</th>
+      <th>Last contact</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr class="{{ row.decision.outcome }}">
+      <td>
+        <a href="{{ url_for('customer', customer_id=row.customer.id) }}">{{ row.customer.name }}</a>
+        <div class="muted small">{{ row.customer.id }} · {{ row.customer.email }}</div>
+      </td>
+      <td><span class="chip">{{ row.customer.status | status_label }}</span></td>
+      <td class="num">{{ row.customer.amount_due | money }}</td>
+      <td>
+        {% if row.decision.outcome == 'action' %}
+          <span class="tag send">{{ row.decision.action }}</span>
+          {% if row.skip_reason %}<div class="muted small">{{ row.skip_reason }}</div>{% endif %}
+        {% elif row.decision.outcome == 'cooldown' %}
+          <span class="tag wait">{{ row.decision.action }}</span>
+        {% else %}
+          <span class="tag none">{{ row.decision.outcome | replace('_', ' ') }}</span>
+        {% endif %}
+      </td>
+      <td class="reason">{{ row.decision.reason }}</td>
+      <td class="muted">{{ row.last_contact or '—' }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="muted small">{{ rows|length }} customers in the sheet. Every decision above is recomputed from the rules on each request, so this page cannot drift from what <code>followup run</code> would do.</p>
+{% endblock %}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "followup-engine"
+version = "1.0.0"
+description = "Decide, render and send customer follow-ups exactly once, with an audit trail."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["flask>=3.0", "jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+followup = "followup_engine.cli:main"
+
+[tool.setuptools]
+packages = ["followup_engine"]
+
+[tool.setuptools.package-data]
+followup_engine = ["email_templates/*.txt", "templates/*.html", "static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

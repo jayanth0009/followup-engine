@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Audit log · Follow-up engine{% endblock %}
+{% block content %}
+<h1>Audit log</h1>
+<form method="get" class="filter">
+  <label for="kind">Event type</label>
+  <select name="kind" id="kind" onchange="this.form.submit()">
+    <option value="">all</option>
+    {% for kind in kinds %}
+      <option value="{{ kind }}" {{ 'selected' if kind == selected }}>{{ kind }}</option>
+    {% endfor %}
+  </select>
+  <noscript><button type="submit">Filter</button></noscript>
+</form>
+<table class="grid">
+  <thead><tr><th>When</th><th>Event</th><th>Customer</th><th>Action</th><th>Detail</th></tr></thead>
+  <tbody>
+  {% for event in events %}
+    <tr>
+      <td class="muted">{{ event.ts }}</td>
+      <td><code>{{ event.kind }}</code></td>
+      <td>{% if event.customer_id %}<a href="{{ url_for('customer', customer_id=event.customer_id) }}">{{ event.customer_id }}</a>{% else %}—{% endif %}</td>
+      <td>{{ event.action_code or '—' }}</td>
+      <td>{{ event.detail }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
